@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { EmergencyMap } from "@/components/shared/EmergencyMap";
+import { PhotoGallery } from "@/components/shared/PhotoLightbox";
 import { REPORT_STATUSES, URGENCY_LEVELS } from "@/lib/validation/schemas";
 
 interface DashboardReport {
@@ -424,17 +425,10 @@ export function DashboardClient({
                   {(r.media?.images?.length || r.media?.audio) && (
                     <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 space-y-2.5">
                       {r.media?.images && r.media.images.length > 0 && (
-                        <div className="grid grid-cols-3 gap-2">
-                          {r.media.images.map((img, idx) => (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              key={idx}
-                              src={img.dataUrl}
-                              alt={`Report photo ${idx + 1}`}
-                              className="h-20 w-full rounded-md object-cover border border-[var(--border)]"
-                            />
-                          ))}
-                        </div>
+                        <PhotoGallery
+                          images={r.media.images}
+                          thumbHeightClass="h-24"
+                        />
                       )}
                       {r.media?.audio && (
                         <div className="space-y-1">
