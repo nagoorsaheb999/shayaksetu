@@ -26,6 +26,15 @@ const TONE_COLOR: Record<NonNullable<MapMarker["tone"]>, string> = {
   low: "#15803d",
 };
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export function EmergencyMap({
   center,
   markers,
@@ -62,8 +71,8 @@ export function EmergencyMap({
           weight: 2,
         }).addTo(mapInstance);
         circle.bindPopup(
-          `<strong>${m.label.replace(/</g, "&lt;")}</strong>${
-            m.detail ? `<br/><span>${m.detail.replace(/</g, "&lt;")}</span>` : ""
+          `<strong>${escapeHtml(m.label)}</strong>${
+            m.detail ? `<br/><span>${escapeHtml(m.detail)}</span>` : ""
           }`
         );
       }
