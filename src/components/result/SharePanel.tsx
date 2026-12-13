@@ -5,26 +5,18 @@ import { useState } from "react";
 import type { ReportPayload } from "@/features/reports/createReport";
 import type { AppLocale } from "@/i18n/request";
 import { redactForSharing } from "@/lib/security/redact";
+import { formatIstTimestamp, pickLocalizedText } from "@/lib/utils";
 
 interface SharePanelProps {
   report: ReportPayload;
   locale: AppLocale;
 }
 
-function pickLocalized(
-  item: { en: string; hi: string; te?: string },
-  locale: AppLocale
-): string {
-  if (locale === "te" && item.te) return item.te;
-  if (locale === "hi") return item.hi;
-  return item.en;
-}
-
 function buildInitialShareText(report: ReportPayload, locale: AppLocale): string {
   const { analysis, reportId, createdAt, contacts } = report;
-  const summary = pickLocalized(analysis.summary, locale);
+  const summary = pickLocalizedText(analysis.summary, locale);
   const steps = analysis.actionPlan.immediate
-    .map((s, i) => `${i + 1}. ${pickLocalized(s, locale)}`)
+    .map((s, i) => `${i + 1}. ${pickLocalizedText(s, locale)}`)
     .join("\n");
   const contactLines = contacts
     .slice(0, 4)
@@ -40,11 +32,7 @@ function buildInitialShareText(report: ReportPayload, locale: AppLocale): string
   const raw = [
     `[Sahayak Setu | Unverified Summary]`,
     `Report ID: ${reportId}`,
-    `Time: ${new Intl.DateTimeFormat("en-IN", {
-      dateStyle: "medium",
-      timeStyle: "short",
-      timeZone: "Asia/Kolkata",
-    }).format(new Date(createdAt))}`,
+    `Time: ${formatIstTimestamp(createdAt)}`,
     `Urgency: ${analysis.urgency.toUpperCase()}`,
     `Title: ${analysis.title}`,
     `Summary: ${summary}`,
