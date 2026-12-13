@@ -30,6 +30,12 @@ interface AppShellProps {
 export function AppShell({ locale, messages, children }: AppShellProps) {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--background)] text-[var(--foreground)]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-[var(--brand-foreground)]"
+      >
+        Skip to main content
+      </a>
       {/* Persistent safety disclaimer bar */}
       <div className="no-print border-b border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs sm:text-sm text-[var(--muted-foreground)]">
         <div className="mx-auto flex max-w-6xl items-center gap-2">
@@ -84,7 +90,10 @@ export function AppShell({ locale, messages, children }: AppShellProps) {
       </header>
 
       {/* Main content (with bottom padding on mobile for sticky bar) */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-12">
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-6xl flex-1 px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-12"
+      >
         {children}
       </main>
 
