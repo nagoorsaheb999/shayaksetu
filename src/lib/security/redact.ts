@@ -8,7 +8,7 @@ const PHONE_LIKE_REGEX =
   /(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{2,5}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{4,5}/g;
 
 const NAMED_PERSON_REGEX =
-  /\b(?:my\s+(?:son|daughter|child|wife|husband|father|mother|brother|sister)|named?|called)\s+([A-Z][a-z]{2,20}(?:\s+[A-Z][a-z]{2,20})?)/g;
+  /\b(?:[Mm]y\s+(?:son|daughter|child|wife|husband|father|mother|brother|sister)|[Nn]amed?|[Cc]alled)\s+([A-Z][a-z]{2,20}(?:\s+[A-Z][a-z]{2,20})?)/g;
 
 /**
  * Redacts phone numbers and explicit personal names before generating a shareable summary.
