@@ -46,9 +46,11 @@ export function DashboardClient({
 }: DashboardClientProps) {
   const [authed, setAuthed] = useState(initiallyAuthenticated);
   const [password, setPassword] = useState("");
+  const [signingIn, setSigningIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [reports, setReports] = useState<DashboardReport[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(initiallyAuthenticated);
+  const [openingId, setOpeningId] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState("all");
   const [urgencyFilter, setUrgencyFilter] = useState("all");
   const [sortBy, setSortBy] = useState<"newest" | "urgency">("newest");
@@ -105,9 +107,10 @@ export function DashboardClient({
         if (res.ok && json.ok && json.data) {
           setReports(json.data.reports);
         }
+        setLoading(false);
       })
       .catch(() => {
-        // Ignore transient fetch error
+        if (!cancelled) setLoading(false);
       });
 
     const refreshIfVisible = () => {
@@ -128,21 +131,29 @@ export function DashboardClient({
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setAuthError(null);
-    const res = await fetch("/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password }),
-    });
-    const json = (await res.json()) as {
-      ok: boolean;
-      error?: { message: string };
-    };
-    if (!res.ok || !json.ok) {
-      setAuthError(json.error?.message || "Invalid password");
-      return;
+    setSigningIn(true);
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      const json = (await res.json()) as {
+        ok: boolean;
+        error?: { message: string };
+      };
+      if (!res.ok || !json.ok) {
+        setAuthError(json.error?.message || "Invalid password");
+        return;
+      }
+      setLoading(true);
+      setAuthed(true);
+      setPassword("");
+    } catch {
+      setAuthError("Network error while signing in.");
+    } finally {
+      setSigningIn(false);
     }
-    setAuthed(true);
-    setPassword("");
   }
 
   async function handleLogout() {
@@ -231,9 +242,11 @@ export function DashboardClient({
           )}
           <button
             type="submit"
-            className="w-full rounded-lg bg-[var(--brand)] px-4 py-2.5 text-base font-semibold text-[var(--brand-foreground)] hover:bg-[var(--brand-hover)] touch-target"
+            disabled={signingIn}
+            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--brand)] px-4 py-2.5 text-base font-semibold text-[var(--brand-foreground)] hover:bg-[var(--brand-hover)] touch-target disabled:opacity-60"
           >
-            Sign in
+            {signingIn && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            <span>{signingIn ? "Signing in..." : "Sign in"}</span>
           </button>
         </form>
       </div>
@@ -335,7 +348,16 @@ export function DashboardClient({
       )}
 
       {/* Reports list */}
-      {reports.length === 0 ? (
+      {loading && reports.length === 0 ? (
+        <div className="space-y-4" role="status" aria-live="polite">
+          <div className="flex items-center gap-2 text-sm text-[var(--muted-foreground)]">
+            <Loader2 className="h-4 w-4 animate-spin text-[var(--brand)]" aria-hidden="true" />
+            <span>Loading reports...</span>
+          </div>
+          <div className="h-36 rounded-xl border border-[var(--border)] bg-[var(--surface)] animate-pulse" />
+          <div className="h-36 rounded-xl border border-[var(--border)] bg-[var(--surface)] animate-pulse" />
+        </div>
+      ) : reports.length === 0 ? (
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 text-sm text-[var(--muted-foreground)]">
           No reports match the current filters.
         </div>
@@ -372,10 +394,17 @@ export function DashboardClient({
 
                 <Link
                   href={`/r/${r.reportId}?view=responder`}
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--brand)] hover:underline"
+                  onClick={() => setOpeningId(r.reportId)}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--brand)] hover:underline"
                 >
-                  <span>Open report</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  {openingId === r.reportId ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>
+                    {openingId === r.reportId ? "Opening..." : "Open report"}
+                  </span>
                 </Link>
               </div>
 
