@@ -13,6 +13,7 @@ import {
 import { useCallback, useEffect, useState } from "react";
 import { EmergencyMap } from "@/components/shared/EmergencyMap";
 import { PhotoGallery } from "@/components/shared/PhotoLightbox";
+import { formatIstTimestamp } from "@/lib/utils";
 import { REPORT_STATUSES, URGENCY_LEVELS } from "@/lib/validation/schemas";
 
 interface DashboardReport {
@@ -377,12 +378,7 @@ export function DashboardClient({
                     suppressHydrationWarning
                     className="text-xs text-[var(--muted-foreground)]"
                   >
-                    {r.categories.join(", ")} •{" "}
-                    {new Intl.DateTimeFormat("en-IN", {
-                      dateStyle: "medium",
-                      timeStyle: "short",
-                      timeZone: "Asia/Kolkata",
-                    }).format(new Date(r.createdAt))}
+                    {r.categories.join(", ")} • {formatIstTimestamp(r.createdAt)}
                   </span>
                   {r.possibleDuplicateOf && (
                     <span className="inline-flex items-center gap-1 rounded-md bg-[var(--urgency-medium-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--urgency-medium)]">
