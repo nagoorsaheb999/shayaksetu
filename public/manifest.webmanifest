@@ -1,0 +1,17 @@
+{
+  "name": "Sahayak Setu — AI Emergency Bridge",
+  "short_name": "Sahayak Setu",
+  "description": "Turn messy emergency messages, photos, and voice notes into clear safety steps and verified Indian helplines.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

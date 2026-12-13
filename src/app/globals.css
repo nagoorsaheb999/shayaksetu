@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --surface: #f8fafc;
+  --surface-elevated: #ffffff;
+  --foreground: #0f172a;
+  --muted-foreground: #475569;
+  --border: #e2e8f0;
+
+  --brand: #0f766e;
+  --brand-hover: #115e59;
+  --brand-foreground: #ffffff;
+  --brand-soft: #f0fdfa;
+
+  --urgency-critical: #b91c1c;
+  --urgency-critical-bg: #fef2f2;
+  --urgency-critical-border: #fecaca;
+  --urgency-high: #c2410c;
+  --urgency-high-bg: #fff7ed;
+  --urgency-high-border: #fed7aa;
+  --urgency-medium: #b45309;
+  --urgency-medium-bg: #fffbeb;
+  --urgency-medium-border: #fde68a;
+  --urgency-low: #15803d;
+  --urgency-low-bg: #f0fdf4;
+  --urgency-low-border: #bbf7d0;
+}
+
+.dark {
+  --background: #090d0e;
+  --surface: #11181a;
+  --surface-elevated: #172023;
+  --foreground: #f1f5f9;
+  --muted-foreground: #94a3b8;
+  --border: #27353a;
+
+  --brand: #14b8a6;
+  --brand-hover: #2dd4bf;
+  --brand-foreground: #042f2e;
+  --brand-soft: #134e4a;
+
+  --urgency-critical: #f87171;
+  --urgency-critical-bg: #3b0d0c;
+  --urgency-critical-border: #7f1d1d;
+  --urgency-high: #fb923c;
+  --urgency-high-bg: #3b1808;
+  --urgency-high-border: #7c2d12;
+  --urgency-medium: #fbbf24;
+  --urgency-medium-bg: #362307;
+  --urgency-medium-border: #78350f;
+  --urgency-low: #4ade80;
+  --urgency-low-bg: #0a2e16;
+  --urgency-low-border: #14532d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-soft: var(--brand-soft);
+  --font-sans: var(--font-inter), var(--font-noto-devanagari), var(--font-noto-telugu), system-ui, sans-serif;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), var(--font-noto-devanagari), var(--font-noto-telugu), system-ui, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Minimum 48px touch target helper for critical controls */
+.touch-target {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

@@ -1,0 +1,91 @@
+[
+  {
+    "name": "National Emergency Helpline (Police, Fire, Health)",
+    "nameHi": "राष्ट्रीय आपातकालीन हेल्पलाइन (पुलिस, दमकल, स्वास्थ्य)",
+    "phone": "112",
+    "tags": ["police", "fire", "ambulance", "disaster", "hospital"],
+    "coverage": "national",
+    "sourceUrl": "https://india.gov.in/directory/helpline",
+    "lastVerifiedAt": "2026-12-13",
+    "status": "verified",
+    "isAdminVerified": true
+  },
+  {
+    "name": "National Ambulance Service",
+    "nameHi": "राष्ट्रीय एम्बुलेंस सेवा",
+    "phone": "102",
+    "tags": ["ambulance", "hospital"],
+    "coverage": "national",
+    "sourceUrl": "https://india.gov.in/directory/helpline",
+    "lastVerifiedAt": "2026-12-13",
+    "status": "verified",
+    "isAdminVerified": true
+  },
+  {
+    "name": "Emergency Medical & Disaster Ambulance (State-dependent)",
+    "nameHi": "आपातकालीन चिकित्सा एवं आपदा एम्बुलेंस (राज्य के अनुसार)",
+    "phone": "108",
+    "tags": ["ambulance", "disaster", "hospital"],
+    "coverage": "state",
+    "stateNote": "Available in participating states; use 112 if unavailable.",
+    "sourceUrl": "https://india.gov.in/directory/helpline",
+    "lastVerifiedAt": "2026-12-13",
+    "status": "verified",
+    "isAdminVerified": true
+  },
+  {
+    "name": "Child Helpline (Childline)",
+    "nameHi": "चाइल्ड हेल्पलाइन (बच्चों की सहायता)",
+    "phone": "1098",
+    "tags": ["child"],
+    "coverage": "national",
+    "sourceUrl": "https://www.ncw.gov.in/other-useful-helplines/",
+    "lastVerifiedAt": "2026-12-13",
+    "status": "verified",
+    "isAdminVerified": true
+  },
+  {
+    "name": "Women Helpline",
+    "nameHi": "महिला हेल्पलाइन",
+    "phone": "181",
+    "tags": ["women"],
+    "coverage": "national",
+    "sourceUrl": "https://www.ncw.gov.in/other-useful-helplines/",
+    "lastVerifiedAt": "2026-12-13",
+    "status": "verified",
+    "isAdminVerified": true
+  },
+  {
+    "name": "Fire Emergency Service",
+    "nameHi": "दमकल आपातकालीन सेवा",
+    "phone": "101",
+    "tags": ["fire"],
+    "coverage": "national",
+    "sourceUrl": "https://depwd.gov.in/en/others-helplines/",
+    "lastVerifiedAt": "2026-12-13",
+    "status": "verified",
+    "isAdminVerified": true
+  },
+  {
+    "name": "Disaster Management Helpline",
+    "nameHi": "आपदा प्रबंधन हेल्पलाइन",
+    "phone": "1078",
+    "tags": ["disaster", "shelter"],
+    "coverage": "national",
+    "sourceUrl": "https://depwd.gov.in/en/others-helplines/",
+    "lastVerifiedAt": "2026-12-13",
+    "status": "verified",
+    "isAdminVerified": true
+  },
+  {
+    "name": "Cyber Crime & Financial Fraud Helpline (I4C)",
+    "nameHi": "साइबर क्राइम और वित्तीय धोखाधड़ी हेल्पलाइन",
+    "phone": "1930",
+    "tags": ["cyber", "police"],
+    "coverage": "national",
+    "sourceUrl": "https://india.gov.in/directory/helpline",
+    "lastVerifiedAt": "2026-12-13",
+    "status": "verified",
+    "isAdminVerified": true
+  }
+]
