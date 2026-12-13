@@ -13,7 +13,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { AnalysisLoader } from "./AnalysisLoader";
 import {
@@ -62,17 +62,16 @@ export function ReportForm({ initialText = "" }: ReportFormProps) {
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const chunksRef = useRef<Blob[]>([]);
 
-  const { register, handleSubmit, watch, setValue } = useForm<ReportFormValues>(
-    {
+  const { register, handleSubmit, control, setValue } =
+    useForm<ReportFormValues>({
       resolver: zodResolver(ReportFormSchema),
       defaultValues: {
         text: initialText,
         consentToSave: true,
       },
-    }
-  );
+    });
 
-  const textValue = watch("text");
+  const textValue = useWatch({ control, name: "text" });
 
   // Restore draft only if no scenario prefill was passed
   useEffect(() => {
@@ -339,7 +338,10 @@ export function ReportForm({ initialText = "" }: ReportFormProps) {
 
       {/* Image upload / drag-drop / paste */}
       <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 shadow-xs space-y-3">
-        <label className="block text-base font-semibold text-[var(--foreground)]">
+        <label
+          htmlFor="photo-upload"
+          className="block text-base font-semibold text-[var(--foreground)]"
+        >
           {t("imagesLabel")}
         </label>
         <div
@@ -363,6 +365,7 @@ export function ReportForm({ initialText = "" }: ReportFormProps) {
             {t("imagesHint")}
           </p>
           <input
+            id="photo-upload"
             ref={fileInputRef}
             type="file"
             accept="image/*"
