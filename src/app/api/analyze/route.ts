@@ -30,6 +30,10 @@ function normalizeMimeType(mime: string): string {
   return mime.split(";")[0]?.trim().toLowerCase() ?? "";
 }
 
+function stripControlChars(value: string): string {
+  return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
+}
+
 export async function POST(req: NextRequest) {
   const ip =
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
@@ -56,12 +60,14 @@ export async function POST(req: NextRequest) {
 
   try {
     const formData = await req.formData();
-    const text = String(formData.get("text") ?? "").trim().slice(0, 4000);
+    const text = stripControlChars(String(formData.get("text") ?? "").trim()).slice(0, 4000);
     const consentToSave = String(formData.get("consentToSave") ?? "true") === "true";
 
     const latRaw = formData.get("lat");
     const lngRaw = formData.get("lng");
-    const locationLabel = String(formData.get("locationLabel") ?? "").trim().slice(0, 200);
+    const locationLabel = stripControlChars(
+      String(formData.get("locationLabel") ?? "").trim()
+    ).slice(0, 200);
 
     let location: { lat: number; lng: number } | null = null;
     if (latRaw !== null && lngRaw !== null) {
