@@ -65,6 +65,8 @@ async function callModelOnce(
   input: AnalyzeInput
 ): Promise<AnalysisOutput> {
   const ai = getGeminiClient();
+  const hasMedia = Boolean((input.images && input.images.length > 0) || input.audio);
+  const timeoutMs = hasMedia ? 20000 : 12000;
   const response = await withTimeout(
     ai.models.generateContent({
       model,
@@ -76,7 +78,7 @@ async function callModelOnce(
         temperature: 0.1,
       },
     }),
-    32000
+    timeoutMs
   );
 
   const rawText = response.text;
@@ -143,7 +145,7 @@ export async function analyzeEmergency(
       logGeminiError(primaryModel, err);
       const msg = err instanceof Error ? err.message : String(err);
       if (
-        /429|quota|rate|permission|safety|blocked|401|403|404|not found|400|invalid/i.test(
+        /429|503|unavailable|overloaded|high demand|quota|rate|permission|safety|blocked|401|403|404|not found|400|invalid|timed out/i.test(
           msg
         )
       ) {
