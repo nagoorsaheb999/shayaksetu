@@ -21,6 +21,7 @@ import { EmergencyMap } from "@/components/shared/EmergencyMap";
 import { PhotoGallery } from "@/components/shared/PhotoLightbox";
 import type { ReportPayload } from "@/features/reports/createReport";
 import type { AppLocale } from "@/i18n/request";
+import { formatIstTimestamp, pickLocalizedText } from "@/lib/utils";
 import type { FactSource, UrgencyLevel } from "@/lib/validation/schemas";
 
 interface ResultViewProps {
@@ -28,15 +29,6 @@ interface ResultViewProps {
   initialReport: ReportPayload | null;
   locale: AppLocale;
   isResponderView?: boolean;
-}
-
-function pickText(
-  item: { en: string; hi: string; te?: string },
-  locale: AppLocale
-): string {
-  if (locale === "te" && item.te) return item.te;
-  if (locale === "hi") return item.hi;
-  return item.en;
 }
 
 function getUrgencyStyle(urgency: UrgencyLevel) {
@@ -261,7 +253,7 @@ export function ResultView({
               {idx + 1}
             </span>
             <span className="font-medium leading-relaxed">
-              {pickText(step, locale)}
+              {pickLocalizedText(step, locale)}
             </span>
           </li>
         ))}
@@ -293,19 +285,14 @@ export function ResultView({
         </h1>
 
         <p className="text-base text-[var(--foreground)]">
-          {pickText(analysis.summary, locale)}
+          {pickLocalizedText(analysis.summary, locale)}
         </p>
 
         <p
           suppressHydrationWarning
           className="text-xs sm:text-sm text-[var(--muted-foreground)]"
         >
-          {analysis.urgencyReason} •{" "}
-          {new Intl.DateTimeFormat("en-IN", {
-            dateStyle: "medium",
-            timeStyle: "short",
-            timeZone: "Asia/Kolkata",
-          }).format(new Date(report.createdAt))}
+          {analysis.urgencyReason} • {formatIstTimestamp(report.createdAt)}
         </p>
 
         {isCritical && (
@@ -455,7 +442,7 @@ export function ResultView({
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft)] text-xs font-bold text-[var(--brand)]">
                       {idx + 1}
                     </span>
-                    <span className="leading-relaxed">{pickText(step, locale)}</span>
+                    <span className="leading-relaxed">{pickLocalizedText(step, locale)}</span>
                   </li>
                 ))}
               </ol>
@@ -471,7 +458,7 @@ export function ResultView({
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--urgency-high-bg)] text-xs font-bold text-[var(--urgency-high)]">
                       {idx + 1}
                     </span>
-                    <span className="leading-relaxed">{pickText(step, locale)}</span>
+                    <span className="leading-relaxed">{pickLocalizedText(step, locale)}</span>
                   </li>
                 ))}
               </ol>
