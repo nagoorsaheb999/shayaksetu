@@ -18,6 +18,7 @@ import { SharePanel } from "./SharePanel";
 import { NearbySection } from "./NearbySection";
 import { Call112Button } from "@/components/shared/Call112Button";
 import { EmergencyMap } from "@/components/shared/EmergencyMap";
+import { PhotoGallery } from "@/components/shared/PhotoLightbox";
 import type { ReportPayload } from "@/features/reports/createReport";
 import type { AppLocale } from "@/i18n/request";
 import type { FactSource, UrgencyLevel } from "@/lib/validation/schemas";
@@ -615,39 +616,53 @@ export function ResultView({
               </form>
             </section>
           )}
-          {isResponderView &&
-            (report.media?.images?.length || report.media?.audio) && (
-              <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 space-y-3">
-                <h2 className="text-base font-bold text-[var(--foreground)]">
-                  Submitted Media
-                </h2>
-                {report.media.images && report.media.images.length > 0 && (
-                  <div className="grid grid-cols-3 gap-2.5">
-                    {report.media.images.map((img, idx) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        key={idx}
-                        src={img.dataUrl}
-                        alt={`Submitted photo ${idx + 1}`}
-                        className="h-24 w-full rounded-lg object-cover border border-[var(--border)]"
-                      />
-                    ))}
-                  </div>
+          {isResponderView && (
+            <section className="rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] p-5 shadow-xs space-y-3.5">
+              <h2 className="text-base font-bold text-[var(--foreground)]">
+                Submitted Report Details & Media
+              </h2>
+              {report.inputText && (
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3.5 text-sm">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)] mb-1">
+                    Reporter Message
+                  </p>
+                  <p className="text-[var(--foreground)] whitespace-pre-wrap">
+                    {report.inputText}
+                  </p>
+                </div>
+              )}
+              {report.media?.images && report.media.images.length > 0 && (
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+                    Submitted Photos (tap to view full size)
+                  </p>
+                  <PhotoGallery
+                    images={report.media.images}
+                    thumbHeightClass="h-36"
+                  />
+                </div>
+              )}
+              {report.media?.audio && (
+                <div className="space-y-1.5">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+                    Submitted Voice Note
+                  </p>
+                  <audio
+                    controls
+                    src={report.media.audio.dataUrl}
+                    className="w-full"
+                  />
+                </div>
+              )}
+              {!report.inputText &&
+                !report.media?.images?.length &&
+                !report.media?.audio && (
+                  <p className="text-sm text-[var(--muted-foreground)]">
+                    No raw text or media attachments were saved with this report.
+                  </p>
                 )}
-                {report.media.audio && (
-                  <div className="space-y-1">
-                    <span className="text-xs font-semibold text-[var(--muted-foreground)]">
-                      Voice note:
-                    </span>
-                    <audio
-                      controls
-                      src={report.media.audio.dataUrl}
-                      className="w-full"
-                    />
-                  </div>
-                )}
-              </section>
-            )}
+            </section>
+          )}
 
           {isResponderView ? (
             report.location ? (
