@@ -77,8 +77,16 @@ async function loadReportFromDb(id: string): Promise<ReportPayload | null> {
       verificationNotes: doc.verificationNotes ?? "",
       media: doc.media
         ? {
-            images: doc.media.images ?? [],
-            audio: doc.media.audio ?? null,
+            images: (doc.media.images ?? []).map((img) => ({
+              mimeType: String(img.mimeType),
+              dataUrl: String(img.dataUrl),
+            })),
+            audio: doc.media.audio
+              ? {
+                  mimeType: String(doc.media.audio.mimeType),
+                  dataUrl: String(doc.media.audio.dataUrl),
+                }
+              : null,
           }
         : undefined,
     };
