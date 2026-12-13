@@ -32,8 +32,11 @@ export async function GET(req: NextRequest) {
     if (category && category !== "all") filter.categories = category;
 
     const docs = await ReportModel.find(filter)
+      .select(
+        "reportId urgency categories status sourceMode verificationNotes possibleDuplicateOf location createdAt inputText transcript analysis.title analysis.summary.en analysis.locationClues analysis.peopleAtRisk media"
+      )
       .sort({ createdAt: -1 })
-      .limit(100)
+      .limit(30)
       .lean();
 
     const sorted =
